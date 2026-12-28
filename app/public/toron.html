@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toron Check — Writtenhouse Title</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header><h1>Writtenhouse Title — Toron Check</h1></header><main>
+<div class="do-not-wire">DO NOT WIRE based on emailed instructions. Verify here, then expect our callback.</div>
+<div class="card"><h2>Verify your wire details</h2>
+<p>Enter the one-time code the office gave you, your bank name, and only the <b>last 4 digits</b> of the account. Never enter the full account number.</p>
+<input id="code" placeholder="6-digit code" maxlength="6"><input id="bank" placeholder="Bank name">
+<input id="last4" placeholder="Last 4 digits" maxlength="4"><button class="btn" onclick="go()">Verify</button>
+<p id="msg"></p></div></main><script>
+async function go(){const r=await fetch('/api/toron/verify',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({code:code.value,bank_name:bank.value,account_last4:last4.value})});
+const d=await r.json();msg.textContent=d.message||d.error;msg.className=r.ok?'':'urgent';}
+</script></body></html>

@@ -1,0 +1,14 @@
+{
+  "name": "writtenhouse-title-crm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone Writtenhouse Title CRM (rebuild from spec; sample data only)",
+  "type": "commonjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": { "express": "^4.19.2" }
+}

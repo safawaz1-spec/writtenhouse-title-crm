@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writtenhouse Title CRM</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header><h1>Writtenhouse Title CRM</h1><span id="who"></span></header>
+<div id="login" class="card" style="max-width:420px;margin:40px auto">
+  <h2>Staff sign in</h2>
+  <input id="name" placeholder="Your name" style="width:100%"><br>
+  <input id="pin" placeholder="PIN" type="password" inputmode="numeric" style="width:100%"><br>
+  <button class="btn" onclick="login()">Sign in</button><p id="loginMsg" class="urgent"></p>
+  <p class="muted">Sample seed logins are in app/README.md. No outside-party logins.</p>
+</div>
+<div id="app" hidden>
+<nav>
+  <button onclick="view('board')">Orders</button><button onclick="view('tasks')">Tasks</button>
+  <button onclick="view('inbox')">Inbox</button><button onclick="view('clients')">Past Clients</button>
+  <button onclick="view('analytics')">Analytics</button><button onclick="view('admin')">Admin</button>
+  <button class="secondary" onclick="logout()">Sign out</button>
+</nav><main id="main"></main></div>
+<script src="/app.js"></script></body></html>
